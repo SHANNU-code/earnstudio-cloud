@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Agents Hub - EarnStudio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Ctext x='50' y='72' font-size='60' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/agents.css">
+</head>
+<body>
+  <header class="ah-top">
+    <div class="ah-brand">
+      <span class="ah-logo">A</span>
+      <div>
+        <div class="ah-title">Anand Agent Hub</div>
+        <div class="ah-sub">Local assistants &middot; you approve every login, payment, upload and post</div>
+      </div>
+    </div>
+    <nav class="ah-actions">
+      <a class="ah-btn" href="/">&larr; EarnStudio</a>
+      <a class="ah-btn" href="/chatbots">Chatbots</a>
+      <a class="ah-btn" href="/workers">Agent Team</a>
+      <a class="ah-btn" href="/books">Book Studio</a>
+      <a class="ah-btn" href="/chatbot-demo">Chatbot demo</a>
+      <button class="ah-btn ah-btn-primary" id="ah-refresh" type="button">Refresh</button>
+    </nav>
+  </header>
+
+  <main class="ah-main">
+    <section id="ah-hero" class="ah-hero" aria-live="polite">Loading agents&hellip;</section>
+    <section id="ah-agents" class="ah-grid"></section>
+
+    <section class="ah-section">
+      <div class="ah-sec-head">
+        <div>
+          <h2>Delegated to worker agents</h2>
+          <p class="ah-muted">Work handed to worker agents (models like the hub assistant) &mdash; they run in the background and you only review finished output.</p>
+        </div>
+      </div>
+      <div id="ah-delegations" class="ah-ideas"></div>
+    </section>
+
+    <section class="ah-section">
+      <div class="ah-sec-head">
+        <div>
+          <h2>25 passive-income ideas</h2>
+          <p class="ah-muted">Ranked for zero-cost start and fit with your web-development skills. &ldquo;Passive&rdquo; still needs real work first &mdash; no income is guaranteed.</p>
+        </div>
+        <div class="ah-filters" id="ah-idea-filters">
+          <button type="button" class="ah-chip ah-chip-on" data-filter="all">All 25</button>
+          <button type="button" class="ah-chip" data-filter="pick">Recommended picks</button>
+          <button type="button" class="ah-chip" data-filter="free">Zero-cost only</button>
+        </div>
+      </div>
+      <div id="ah-ideas" class="ah-ideas"></div>
+    </section>
+
+    <p class="ah-footnote">
+      Honest note: these agents never log in to Fiverr, Etsy, Shopify, Amazon KDP or any other account,
+      never pay and never post. They prepare plans, drafts and trackers on this PC; you stay in control.
+      No fake reviews, clients or income.
+    </p>
+  </main>
+
+  <script src="/agents.js"></script>
+</body>
+</html>

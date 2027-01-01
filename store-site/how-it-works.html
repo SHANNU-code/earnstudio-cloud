@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How ordering and payment works | OMEGA AI Store</title>
+<meta name="description" content="Step-by-step UPI ordering, manual verification and delivery.">
+<meta name="theme-color" content="#070b14">
+<meta property="og:title" content="How ordering and payment works | OMEGA AI Store">
+<meta property="og:description" content="Step-by-step UPI ordering, manual verification and delivery.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="setup-banner" role="alert">Preview build &mdash; orders are not live yet. Add <strong>upi_id and payee_name, whatsapp_number or email</strong> in <code>config.json</code>, then run <code>python3 build.py</code>.</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="OMEGA AI Store home">
+      <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="lg-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb224"/><stop offset="1" stop-color="#3ad8c5"/></linearGradient></defs><path d="M24 3 42 13.5v21L24 45 6 34.5v-21z" fill="none" stroke="url(#lg-h)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="24" r="8.6" fill="none" stroke="url(#lg-h)" stroke-width="2.2"/><circle cx="24" cy="24" r="3.4" fill="url(#lg-h)"/></svg>
+      <span class="brand-text"><b>OMEGA AI Store</b><small>AI agents, dashboards &amp; websites for small businesses</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation"><a href="index.html#products">Store</a><a href="how-it-works.html">How it works</a><a href="index.html#for-business">For businesses</a><a href="index.html#for-job">For job entrepreneurs</a><a href="index.html#faq">FAQ</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><span>How ordering and payment works</span>
+    </nav>
+    <h1>How ordering and payment works</h1>
+    <p class="lead">A plain-language walkthrough from choosing a product to receiving it.</p>
+  </div>
+</section>
+<div class="container">
+  <article class="prose">
+
+<p class="updated">Last updated: 25 December 2026</p>
+<div class="callout"><p><strong>The short version:</strong> choose a product &rarr; pay by UPI QR &rarr; send your UPI reference &rarr; we verify it in our bank app &rarr; you receive the file/link or the service begins. No automatic charges, no card details on this site, and no secrets ever requested.</p></div>
+
+<h2>1. Choose what fits</h2>
+<p>Every product page shows the price in INR, what is included, how long delivery takes and an honest note about what the product does <em>not</em> do. Digital products have a free live demo where available, so you can test before paying. If you are unsure, ask first &mdash; we would rather suggest a smaller product than sell you something you do not need.</p>
+
+<h2>2. Pay by UPI</h2>
+<p>Click <strong>Buy now</strong> or <strong>Book now</strong> on the product. A window opens with a UPI QR code that already contains the exact amount, plus the store's UPI ID.</p>
+<ul>
+  <li><strong>On a phone:</strong> tap <em>Open UPI app</em> (or scan the QR with another phone). Choose GPay, PhonePe, Paytm or your bank app and approve the payment inside that app.</li>
+  <li><strong>On a computer:</strong> scan the QR with any UPI app on your phone and pay the exact amount shown.</li>
+  <li>The payment goes straight to the store's own bank account. This website never sees or stores your UPI PIN, OTP, CVV or card number, and never asks for them.</li>
+</ul>
+<div class="callout"><p><strong>Safety rule:</strong> paying by UPI QR only asks you to approve the amount inside your own UPI app. Anyone who asks you to enter a PIN to &ldquo;receive&rdquo; money, or asks for an OTP, is attempting fraud. Never share those.</p></div>
+
+<h2>3. Send your order message</h2>
+<p>After paying, come back to the window and fill in:</p>
+<ul>
+  <li>Your name</li>
+  <li>A WhatsApp number or email where we can reply</li>
+  <li>The <strong>UPI reference / UTR</strong> shown in your payment app (usually 12 digits)</li>
+  <li>Anything useful &mdash; shop name, preferred language, deadline</li>
+</ul>
+<p>Click <strong>Prepare my order message</strong>, then send it on WhatsApp or email. Each order gets an Order ID such as <code>AIS-20261225-AB12</code> so we can track it.</p>
+
+<h2>4. We verify the payment</h2>
+<p>We open our own bank/UPI app and match the amount and reference. If everything matches, we confirm your order and start delivery. If something is unclear, we reply and ask &mdash; we will never ask for your UPI PIN, OTP, password or card details. Orders are confirmed during working hours; a message sent at night may be confirmed the next morning.</p>
+
+<h2>5. Delivery</h2>
+<ul>
+  <li><strong>Digital downloads:</strong> after verification we send a download link or file by WhatsApp or email &mdash; usually within a few hours during working hours. Full source files and any setup guide are included as listed on the product page.</li>
+  <li><strong>Services:</strong> after verification we send a short checklist for your content or sample data. The delivery timeline on the product page starts once we receive it.</li>
+  <li><strong>Custom builds:</strong> the booking advance is adjusted against the final quote. We agree the scope, price and timeline in writing before the remaining work starts.</li>
+</ul>
+
+<h2>What we never ask for</h2>
+<ul>
+  <li>Your UPI PIN, OTP, CVV, card number, net-banking or email password</li>
+  <li>Remote access to your bank apps or phone</li>
+  <li>Extra payments outside the amount shown in your order window</li>
+</ul>
+
+<h2>Refunds and problems</h2>
+<p>If you paid and did not receive what the listing promised, message us with your Order ID and UTR. We will fix it or refund the eligible amount. Full details are in the <a href="refund.html">Refund Policy</a>.</p>
+
+<h2>Still have a question?</h2>
+<p>Use the <a href="contact.html">contact options</a> or read the <a href="terms.html">Terms of Service</a>.</p>
+<div class="hero-cta" style="margin-top:22px"><a class="btn btn-ghost" href="index.html#products">Back to the store</a></div>
+
+  </article>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="OMEGA AI Store home">
+          <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="lg-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb224"/><stop offset="1" stop-color="#3ad8c5"/></linearGradient></defs><path d="M24 3 42 13.5v21L24 45 6 34.5v-21z" fill="none" stroke="url(#lg-f)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="24" r="8.6" fill="none" stroke="url(#lg-f)" stroke-width="2.2"/><circle cx="24" cy="24" r="3.4" fill="url(#lg-f)"/></svg>
+          <span class="brand-text"><b>OMEGA AI Store</b><small>AI agents, dashboards &amp; websites for small businesses</small></span>
+        </a>
+        <p>Practical AI assistants, dashboards and websites for small businesses and job entrepreneurs. Pay by UPI, verified by a human, delivered after payment.</p>
+      </div>
+      <div class="footer-col"><h4>Store</h4><a href="index.html#products">All products</a><a href="index.html?cat=agents#products">AI agents &amp; assistants</a><a href="index.html?cat=dashboards#products">Monitoring dashboards</a><a href="index.html?cat=websites#products">Websites</a><a href="index.html?cat=tools#products">Tools &amp; apps</a><a href="index.html?cat=kits#products">Starter kits</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="how-it-works.html">How it works</a><a href="contact.html">Contact</a><a href="index.html#faq">FAQ</a><a href="index.html#demos">Free demos</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="terms.html">Terms of Service</a><a href="refund.html">Refund Policy</a><a href="privacy.html">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 OMEGA AI Store &middot; Andhra Pradesh, India</p>
+      <p>Prices in INR &middot; UPI payments verified manually &middot; No passwords or OTPs ever requested</p>
+    </div>
+  </div>
+</footer>
+
+<script>window.STORE = {"live":false,"brand":"OMEGA AI Store","order_prefix":"AIS","whatsapp":"","email":"","upi_id":"","root":"","products":{}};</script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

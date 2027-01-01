@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | OMEGA AI Store</title>
+<meta name="description" content="Ask a question before you pay or get help with an existing order.">
+<meta name="theme-color" content="#070b14">
+<meta property="og:title" content="Contact | OMEGA AI Store">
+<meta property="og:description" content="Ask a question before you pay or get help with an existing order.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="setup-banner" role="alert">Preview build &mdash; orders are not live yet. Add <strong>upi_id and payee_name, whatsapp_number or email</strong> in <code>config.json</code>, then run <code>python3 build.py</code>.</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="OMEGA AI Store home">
+      <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="lg-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb224"/><stop offset="1" stop-color="#3ad8c5"/></linearGradient></defs><path d="M24 3 42 13.5v21L24 45 6 34.5v-21z" fill="none" stroke="url(#lg-h)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="24" r="8.6" fill="none" stroke="url(#lg-h)" stroke-width="2.2"/><circle cx="24" cy="24" r="3.4" fill="url(#lg-h)"/></svg>
+      <span class="brand-text"><b>OMEGA AI Store</b><small>AI agents, dashboards &amp; websites for small businesses</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation"><a href="index.html#products">Store</a><a href="how-it-works.html">How it works</a><a href="index.html#for-business">For businesses</a><a href="index.html#for-job">For job entrepreneurs</a><a href="index.html#faq">FAQ</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><span>Contact</span>
+    </nav>
+    <h1>Talk to us before you pay</h1>
+    <p class="lead">Ask about a product, a custom build or an existing order. Clear answers first &mdash; then you decide.</p>
+  </div>
+</section>
+<div class="container">
+  <div class="contact-grid">
+    
+      <div class="contact-card">
+        <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
+        <h2>WhatsApp</h2>
+        <p>WhatsApp contact is not configured yet in this preview build.</p>
+      </div>
+    
+      <div class="contact-card">
+        <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+        <h2>Email</h2>
+        <p>Email contact is not configured yet in this preview build.</p>
+      </div>
+    <div class="contact-card">
+      <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h2>Order or payment help</h2>
+      <p>Keep your <strong>Order ID</strong> and <strong>UPI reference (UTR)</strong> ready. We can check a payment only against those details.</p>
+      <a class="btn btn-ghost btn-sm" href="how-it-works.html">Read the payment guide</a>
+    </div>
+  </div>
+  
+      <div class="panel" style="margin-top:18px;border-color:rgba(255,178,36,.35)">
+        <h2>Preview mode</h2>
+        <p>Contact buttons are hidden because no real contact channel is set. Open <code>config.json</code>, replace the placeholder values for <code>whatsapp_number</code> and <code>email</code>, add your <code>upi_id</code> and <code>payee_name</code>, then run <code>python3 build.py</code>. The buttons will appear here.</p>
+      </div>
+  <div class="panel" style="margin-top:18px">
+    <h2>Before you message us</h2>
+    <ul class="include-list">
+      <li>Never send your UPI PIN, OTP, CVV, card number, net-banking or email password. We never ask for them.</li>
+      <li>For a new order, use the order window on the product page &mdash; it creates your Order ID and prepares the message for you.</li>
+      <li>For custom work, describe the task, how often it repeats and which tools you already use (Google Sheets, WhatsApp, etc.).</li>
+      <li>We reply as soon as possible during working hours. Messages sent at night are answered the next working day.</li>
+    </ul>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="OMEGA AI Store home">
+          <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="lg-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb224"/><stop offset="1" stop-color="#3ad8c5"/></linearGradient></defs><path d="M24 3 42 13.5v21L24 45 6 34.5v-21z" fill="none" stroke="url(#lg-f)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="24" r="8.6" fill="none" stroke="url(#lg-f)" stroke-width="2.2"/><circle cx="24" cy="24" r="3.4" fill="url(#lg-f)"/></svg>
+          <span class="brand-text"><b>OMEGA AI Store</b><small>AI agents, dashboards &amp; websites for small businesses</small></span>
+        </a>
+        <p>Practical AI assistants, dashboards and websites for small businesses and job entrepreneurs. Pay by UPI, verified by a human, delivered after payment.</p>
+      </div>
+      <div class="footer-col"><h4>Store</h4><a href="index.html#products">All products</a><a href="index.html?cat=agents#products">AI agents &amp; assistants</a><a href="index.html?cat=dashboards#products">Monitoring dashboards</a><a href="index.html?cat=websites#products">Websites</a><a href="index.html?cat=tools#products">Tools &amp; apps</a><a href="index.html?cat=kits#products">Starter kits</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="how-it-works.html">How it works</a><a href="contact.html">Contact</a><a href="index.html#faq">FAQ</a><a href="index.html#demos">Free demos</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="terms.html">Terms of Service</a><a href="refund.html">Refund Policy</a><a href="privacy.html">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 OMEGA AI Store &middot; Andhra Pradesh, India</p>
+      <p>Prices in INR &middot; UPI payments verified manually &middot; No passwords or OTPs ever requested</p>
+    </div>
+  </div>
+</footer>
+
+<script>window.STORE = {"live":false,"brand":"OMEGA AI Store","order_prefix":"AIS","whatsapp":"","email":"","upi_id":"","root":"","products":{}};</script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

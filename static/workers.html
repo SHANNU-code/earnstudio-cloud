@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Agent Team - EarnStudio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Ctext x='50' y='72' font-size='60' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/agents.css">
+  <link rel="stylesheet" href="/workers.css">
+</head>
+<body>
+  <header class="ah-top">
+    <div class="ah-brand">
+      <span class="ah-logo">A</span>
+      <div>
+        <div class="ah-title">EarnStudio Agent Team</div>
+        <div class="ah-sub">7 agents work in background &middot; you approve every login, publish and payment</div>
+      </div>
+    </div>
+    <nav class="ah-actions">
+      <a class="ah-btn" href="/">&larr; EarnStudio</a>
+      <a class="ah-btn" href="/agents">Agents Hub</a>
+      <a class="ah-btn" href="/books">Book Studio</a>
+      <button class="ah-btn" id="wk-refresh" type="button">Refresh</button>
+    </nav>
+  </header>
+
+  <main class="ah-main">
+    <section id="wk-hero" class="ah-hero" aria-live="polite">Loading agent team&hellip;</section>
+
+    <section class="ah-section">
+      <div class="ah-sec-head"><div>
+        <h2>Give work to the team</h2>
+        <p class="ah-muted">Pick the work kind. The right agent prepares the full draft in background. You review, log in to the site yourself in your browser, and press publish.</p>
+      </div></div>
+      <form id="wk-form" class="wk-form">
+        <label>Agent
+          <select id="wk-agent">
+            <option value="">Auto (best agent)</option>
+            <option>JARVIS</option><option>FRIDAY</option><option>CLARA</option><option>OMEGA</option>
+            <option>ULTRON</option><option>VENOM</option><option>MAYA</option>
+          </select>
+        </label>
+        <label>Work kind
+          <select id="wk-kind"></select>
+        </label>
+        <label>Publish on
+          <select id="wk-target"></select>
+        </label>
+        <label class="wk-grow">Task title
+          <input id="wk-title" required maxlength="160" placeholder="e.g. Fiverr gig: I will build a small business website">
+        </label>
+        <label class="wk-grow">Brief (add these lines)
+          <textarea id="wk-brief" rows="4" placeholder="Service: Website design for small businesses&#10;Price: \u20B94,999&#10;Audience: Local shops and startups&#10;Any other details..."></textarea>
+        </label>
+        <div class="wk-form-actions">
+          <button class="ah-btn ah-btn-primary" type="submit">Assign to agent</button>
+          <button class="ah-btn" type="button" id="wk-seed">Create my first 3 tasks</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="ah-section">
+      <div class="ah-sec-head"><div>
+        <h2>Team work queue</h2>
+        <p class="ah-muted">Ready = draft finished for your review. Published = you published it and pasted the live link. Income appears only when a real payment is logged.</p>
+      </div></div>
+      <div id="wk-tasks" class="wk-tasks"></div>
+    </section>
+
+    <p class="ah-footnote">
+      Honest rules: agents never log in, never type passwords or OTPs, never pay and never press Publish for you.
+      They prepare drafts, files and step-by-step kits on this PC. Real income comes only from real clients paying you -
+      log every payment in Income so your totals stay true.
+    </p>
+  </main>
+
+  <script src="/workers.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>OMEGA Studio - EarnStudio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='72' font-size='60' font-weight='700' text-anchor='middle' fill='%2310b981' font-family='Arial'%3EO%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/omega.css">
+</head>
+<body class="omega-root">
+  <header class="omega-header">
+    <div class="omega-header-row">
+      <div>
+        <h1>OMEGA Studio</h1>
+        <p class="omega-brand">OMEGA Studio &mdash; EarnStudio web assistant: browser tasks, site checks, deploy kits, hub sites and voice.</p>
+        <p class="honest-banner">OMEGA is our own local assistant. It prepares, navigates and tracks. You stay signed in yourself; payments, ID checks, publishing and final clicks are owner-only.</p>
+      </div>
+      <div class="voice-controls">
+        <span class="voice-label">Voice</span>
+        <button type="button" id="voice-toggle" class="btn btn-secondary" aria-pressed="true">Voice: on</button>
+        <button type="button" id="voice-test-btn" class="btn btn-secondary">Test voice</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="omega-nav">
+    <ul>
+      <li><a href="/omega" class="nav-active">OMEGA Studio</a></li>
+      <li><a href="/">EarnStudio</a></li>
+      <li><a href="/agents">Agents Hub</a></li>
+      <li><a href="/books">Book Studio</a></li>
+      <li><a href="/chatbots">Chatbots</a></li>
+    </ul>
+    <button id="refresh-all" class="btn btn-secondary" type="button">Refresh</button>
+  </nav>
+
+  <div id="omega-notice" class="omega-notice hidden" role="status" aria-live="polite"></div>
+
+  <main class="omega-dashboard">
+
+    <section class="omega-panel wide" id="runbooks-panel">
+      <h2>Runbooks <span id="runbook-progress" class="muted"></span></h2>
+      <p class="panel-hint">Ops checklists for the owner's real tasks. Pick a runbook, then mark each step todo / doing / done / blocked and keep a short note. Nothing here logs in, pays or uploads by itself.</p>
+      <div class="runbooks-layout">
+        <div class="runbooks-list" id="runbooks-list"></div>
+        <div class="runbook-detail" id="runbook-detail">
+          <p class="muted">Loading runbooks&hellip;</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="omega-panel wide" id="browser-panel">
+      <h2>OMEGA Browser</h2>
+      <div class="browser-controls">
+        <button id="launch-browser" class="btn btn-primary" type="button">Launch OMEGA Browser</button>
+        <span id="browser-status" class="browser-status">Checking&hellip;</span>
+      </div>
+      <p class="panel-hint">Dedicated browser profile on port 9334 &mdash; never your own browser window. Sign in to a site yourself once in that window. Only localhost and the owner's publishing sites are allowed.</p>
+
+      <div class="browser-tabs" id="browser-tabs"></div>
+
+      <div class="browser-actions">
+        <input type="text" id="url-input" placeholder="https://..." autocomplete="off">
+        <button id="open-new-tab" class="btn btn-secondary" type="button">Open in new tab</button>
+        <button id="open-selected-tab" class="btn btn-secondary" type="button">Go in selected tab</button>
+      </div>
+
+      <div class="browser-actions">
+        <button id="read-page-btn" class="btn btn-secondary" type="button">Read page (read-only)</button>
+        <button id="screenshot-btn" class="btn btn-secondary" type="button">Screenshot (stays on this PC)</button>
+        <span id="selected-tab-label" class="muted">No tab selected</span>
+      </div>
+
+      <pre id="read-output" class="read-output hidden"></pre>
+      <div id="screenshot-box" class="screenshot-box hidden">
+        <img id="screenshot-img" alt="OMEGA browser tab screenshot">
+        <a id="screenshot-link" href="#" target="_blank" rel="noopener">Open image in a new tab</a>
+      </div>
+
+      <div class="plan-form">
+        <h3>Plan a click <span class="muted">(waits for your approval)</span></h3>
+        <div class="browser-actions">
+          <input type="text" id="plan-click-target" placeholder="Button text or CSS selector" autocomplete="off">
+          <button id="plan-click-btn" class="btn btn-secondary" type="button">Save click plan</button>
+        </div>
+        <h3>Plan typing <span class="muted">(waits for your approval)</span></h3>
+        <div class="browser-actions">
+          <input type="text" id="plan-type-target" placeholder="Field label, placeholder or selector" autocomplete="off">
+          <input type="text" id="plan-type-text" placeholder="Text to type" autocomplete="off">
+          <button id="plan-type-btn" class="btn btn-secondary" type="button">Save typing plan</button>
+        </div>
+        <p class="panel-hint">Never for passwords, OTP, card, bank, UPI, Aadhaar or PAN fields &mdash; OMEGA refuses those. Pay / checkout / place order / delete / publish / verify actions are refused too, even with approval.</p>
+      </div>
+    </section>
+
+    <section class="omega-panel" id="deploy-panel">
+      <h2>Deploy Kit</h2>
+      <p class="panel-hint">Stages a folder on this PC for the owner to upload by hand. OMEGA never publishes.</p>
+      <div class="deploy-controls">
+        <input type="text" id="deploy-slug" value="portfolio" list="deploy-slugs" placeholder="portfolio, resume-pack" autocomplete="off">
+        <datalist id="deploy-slugs">
+          <option value="portfolio"></option>
+          <option value="resume-pack"></option>
+        </datalist>
+        <button id="deploy-preflight-btn" class="btn btn-secondary" type="button">Check files</button>
+        <button id="deploy-kit-btn" class="btn btn-secondary" type="button">Build deploy kit</button>
+      </div>
+      <div id="deploy-output" class="deploy-output hidden"></div>
+    </section>
+
+    <section class="omega-panel wide" id="hub-panel">
+      <h2>Agents Hub &rarr; Sites</h2>
+      <p class="panel-hint">Read-only snapshot of the Agents Hub. Site buttons open an allowed site in the OMEGA browser; back-office steps such as sign-in or publish stay owner-only.</p>
+      <p id="hub-status" class="muted">Loading hub snapshot&hellip;</p>
+      <div id="hub-list" class="hub-list"></div>
+      <div id="hub-delegations" class="hub-delegations"></div>
+    </section>
+
+    <section class="omega-panel" id="plans-panel">
+      <h2>Pending Plans</h2>
+      <p class="panel-hint">Each plan waits for your approval, expires in 3 minutes and runs at most once.</p>
+      <div class="plans-list" id="plans-list"></div>
+    </section>
+
+    <section class="omega-panel" id="audit-panel">
+      <h2>Audit Log</h2>
+      <p class="panel-hint">Latest planned, executed and refused actions, newest first. Typed text is never logged.</p>
+      <div class="audit-list" id="audit-list"></div>
+    </section>
+
+  </main>
+
+  <script src="/omega.js"></script>
+</body>
+</html>

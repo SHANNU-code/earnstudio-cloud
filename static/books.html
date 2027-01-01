@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Book Studio - EarnStudio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Ctext x='50' y='72' font-size='60' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/books.css">
+</head>
+<body>
+  <header class="bs-top">
+    <div class="bs-brand">
+      <span class="bs-logo">B</span>
+      <div>
+        <div class="bs-title">Book Studio &mdash; inside EarnStudio</div>
+        <div class="bs-sub">Local book catalogue &middot; you approve every login, payment, upload and listing</div>
+      </div>
+    </div>
+    <nav class="bs-actions" aria-label="Book Studio navigation">
+      <a class="bs-btn" href="/">&larr; EarnStudio</a>
+      <a class="bs-btn" href="/agents">Agents Hub</a>
+      <button class="bs-btn bs-btn-primary" id="bs-refresh" type="button">Refresh</button>
+    </nav>
+  </header>
+
+  <main class="bs-main">
+    <section id="bs-hero" class="bs-hero" aria-live="polite">
+      <h1>Book Studio &mdash; inside EarnStudio</h1>
+      <p class="bs-lead">Loading the Book Studio catalogue&hellip;</p>
+    </section>
+
+    <section class="bs-section" aria-labelledby="bs-built-head">
+      <div class="bs-sec-head">
+        <div>
+          <h2 id="bs-built-head">Built books</h2>
+          <p class="bs-muted">Finished book folders from <code>bookstudio\books\</code> with previews. Files stay on this PC; nothing here has been uploaded or listed.</p>
+        </div>
+        <span class="bs-count-pill" id="bs-built-count"></span>
+      </div>
+      <div id="bs-built" class="bs-grid"></div>
+    </section>
+
+    <section class="bs-section" aria-labelledby="bs-cat-head">
+      <div class="bs-sec-head">
+        <div>
+          <h2 id="bs-cat-head">Catalogue</h2>
+          <p class="bs-muted">Read fresh from <code>bookstudio\CATALOGUE.csv</code> each time this page loads. <span id="bs-cat-count"></span></p>
+        </div>
+      </div>
+      <div class="bs-tools">
+        <div class="bs-filters" id="bs-filters" role="group" aria-label="Filter by status">
+          <button type="button" class="bs-chip bs-chip-on" data-filter="all">All</button>
+          <button type="button" class="bs-chip" data-filter="ready_to_upload">Ready to upload</button>
+          <button type="button" class="bs-chip" data-filter="in_review">In review</button>
+          <button type="button" class="bs-chip" data-filter="idea">Idea</button>
+        </div>
+        <label class="bs-search">
+          <span class="bs-sr">Search catalogue</span>
+          <input type="search" id="bs-search" placeholder="Search SKU, title, type, audience, notes&hellip;" autocomplete="off">
+        </label>
+      </div>
+      <div class="bs-table-wrap">
+        <table class="bs-table">
+          <thead>
+            <tr>
+              <th scope="col">SKU</th>
+              <th scope="col">Title</th>
+              <th scope="col">Type</th>
+              <th scope="col">Audience</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="bs-num">KDP $</th>
+              <th scope="col" class="bs-num">Etsy $</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="bs-rows"></tbody>
+        </table>
+        <p class="bs-empty" id="bs-empty" hidden>No titles match.</p>
+      </div>
+    </section>
+
+    <section class="bs-section" aria-labelledby="bs-guides-head">
+      <div class="bs-sec-head">
+        <div>
+          <h2 id="bs-guides-head">Guides</h2>
+          <p class="bs-muted">Markdown guides shipped inside <code>bookstudio\docs\</code> on this PC.</p>
+        </div>
+      </div>
+      <ul id="bs-guides" class="bs-guides"></ul>
+    </section>
+
+    <p class="bs-footnote">
+      Honest note: Book Studio is a local catalogue and book-folder viewer inside EarnStudio.
+      It never logs in to Amazon KDP, Etsy or any other account, never uploads, publishes or pays anything.
+      No sales, reviews or income are shown here because none are claimed &mdash; you do every login, payment, upload and listing yourself.
+    </p>
+  </main>
+
+  <script src="/books.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeightCheck — BMI &amp; Weight Tracker</title>
+<meta name="description" content="A private BMI calculator and weight tracker. Your entries stay in your browser and are never uploaded.">
+<meta name="theme-color" content="#081420">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wc-header">
+  <div class="wc-container wc-header-inner">
+    <span class="wc-brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 15a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M16 15l3.2-4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="15" r="1.7" fill="currentColor"/></svg>
+      <span class="wc-brand-text"><b id="brandName">WeightCheck</b><small>a private BMI &amp; weight tracker</small></span>
+    </span>
+    <span class="wc-pill">Data stays on this device</span>
+  </div>
+</header>
+
+<main class="wc-container">
+  <section class="wc-intro">
+    <span class="wc-kicker">Wellness tracker</span>
+    <h1>Know your BMI. Track your progress.</h1>
+    <p>Calculate your Body Mass Index, save readings over time and follow a goal weight. Everything is stored only in your browser — no account, no upload, no server.</p>
+  </section>
+
+  <div class="wc-grid">
+    <section class="wc-card" aria-label="BMI calculator">
+      <h2>Check your BMI</h2>
+      <div class="wc-toggle" role="group" aria-label="Choose units">
+        <button type="button" class="wc-unit active" data-unit="metric" aria-pressed="true">kg / cm</button>
+        <button type="button" class="wc-unit" data-unit="imperial" aria-pressed="false">lb / ft-in</button>
+      </div>
+      <form id="bmiForm" novalidate>
+        <div class="wc-fields" id="metricFields">
+          <div class="wc-field">
+            <label for="heightCm">Height (cm)</label>
+            <input id="heightCm" type="number" inputmode="decimal" min="80" max="250" step="0.1" placeholder="e.g. 170" autocomplete="off">
+          </div>
+          <div class="wc-field">
+            <label for="weightKg">Weight (kg)</label>
+            <input id="weightKg" type="number" inputmode="decimal" min="20" max="400" step="0.1" placeholder="e.g. 68.5" autocomplete="off">
+          </div>
+        </div>
+        <div class="wc-fields" id="imperialFields" hidden>
+          <div class="wc-field">
+            <label for="heightFt">Height (ft)</label>
+            <input id="heightFt" type="number" inputmode="numeric" min="2" max="8" step="1" placeholder="e.g. 5" autocomplete="off">
+          </div>
+          <div class="wc-field">
+            <label for="heightIn">Height (in)</label>
+            <input id="heightIn" type="number" inputmode="decimal" min="0" max="11.9" step="0.1" placeholder="e.g. 7" autocomplete="off">
+          </div>
+          <div class="wc-field">
+            <label for="weightLb">Weight (lb)</label>
+            <input id="weightLb" type="number" inputmode="decimal" min="44" max="880" step="0.1" placeholder="e.g. 150" autocomplete="off">
+          </div>
+        </div>
+        <p class="wc-error" id="bmiError" role="alert" hidden></p>
+        <div class="wc-actions">
+          <button type="submit" class="wc-btn wc-btn-primary" id="calcBtn">Calculate BMI</button>
+          <button type="button" class="wc-btn" id="bmiReset">Reset</button>
+        </div>
+      </form>
+      <p class="wc-note">For adults. A general wellness screening tool — not medical advice or a diagnosis.</p>
+    </section>
+
+    <section class="wc-card wc-result" aria-live="polite" aria-label="BMI result">
+      <div class="wc-empty" id="resultEmpty">
+        <svg width="54" height="54" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 15a8 8 0 0 1 16 0M16 15l3.2-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Enter your height and weight, then press <strong>Calculate BMI</strong>.</span>
+      </div>
+      <div id="resultBox" hidden>
+        <span class="wc-result-label">Your BMI</span>
+        <div class="wc-bmi" id="bmiValue">—</div>
+        <span class="wc-badge" id="bmiCategory">—</span>
+        <p class="wc-range" id="bmiRange"></p>
+        <div class="wc-meter" aria-hidden="true"><div class="wc-meter-track"><div class="wc-meter-pin" id="meterPin"></div></div>
+          <div class="wc-meter-labels"><span style="flex:14">Under<br>18.5</span><span style="flex:26">Normal<br>18.5–24.9</span><span style="flex:20">Over<br>25–29.9</span><span style="flex:40">Obese<br>30+</span></div>
+        </div>
+        <button type="button" class="wc-btn wc-btn-primary wc-btn-block" id="saveReading" disabled>Save this reading</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="wc-card wc-history" aria-label="Saved readings">
+    <div class="wc-history-head">
+      <div>
+        <h2>Your weight history</h2>
+        <p id="historySummary">No readings saved yet.</p>
+      </div>
+      <div class="wc-goal">
+        <label for="goalInput" id="goalLabel">Goal weight (kg)</label>
+        <div class="wc-goal-row">
+          <input id="goalInput" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 65" autocomplete="off">
+          <button type="button" class="wc-btn" id="goalSave">Set goal</button>
+        </div>
+      </div>
+    </div>
+    <div class="wc-list" id="historyList"></div>
+    <div class="wc-history-actions">
+      <button type="button" class="wc-btn" id="exportBtn" disabled>Export CSV</button>
+      <button type="button" class="wc-btn wc-btn-danger" id="clearBtn" disabled>Delete all data</button>
+    </div>
+  </section>
+
+  <section class="wc-about">
+    <h2>What is BMI?</h2>
+    <p>Body Mass Index is a quick screening number based on your height and weight: <strong>BMI = weight (kg) ÷ height (m)²</strong>. For most adults, 18.5–24.9 is considered the normal range. BMI does not measure body fat directly and can be misleading for athletes, pregnant women, older adults and very muscular people. Use it as one simple signal, and talk to a doctor for personal health advice.</p>
+  </section>
+</main>
+
+<footer class="wc-footer">
+  <div class="wc-container">WeightCheck — a private wellness tracker. Nothing you type here is uploaded. Built as a static template you can rebrand for your gym, clinic or coaching business.</div>
+</footer>
+
+<div class="wc-toast" id="wcToast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

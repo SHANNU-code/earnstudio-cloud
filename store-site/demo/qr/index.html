@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Studio — Free QR Code Generator</title>
+<meta name="description" content="Free browser QR code generator. Make QR codes for links, text, UPI payments, phone numbers and Wi-Fi, and download them as PNG. Nothing is uploaded.">
+<meta name="theme-color" content="#0a1220">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="qr-header">
+  <div class="qr-container qr-header-inner">
+    <span class="qr-brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="19" y="2" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="2" y="19" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="6" y="6" width="3" height="3" fill="currentColor"/><rect x="23" y="6" width="3" height="3" fill="currentColor"/><rect x="6" y="23" width="3" height="3" fill="currentColor"/><path d="M19 19h5v5h-5zM27 19h3M27 23h3M19 27h3M25 27h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      QR Studio
+    </span>
+    <span class="qr-pill">100% in your browser</span>
+  </div>
+</header>
+
+<main class="qr-container">
+  <section class="qr-hero">
+    <span class="qr-kicker">Free tool</span>
+    <h1>Make a QR code in seconds.</h1>
+    <p>Links, text, UPI payments, phone numbers or Wi-Fi. No signup, no server, nothing uploaded.</p>
+  </section>
+
+  <div class="qr-grid">
+    <section class="qr-card" aria-label="QR details">
+      <div class="qr-tabs" role="tablist" aria-label="QR code type">
+        <button type="button" class="qr-tab active" role="tab" id="tab-link" aria-selected="true" aria-controls="panel-link" data-type="link">Link / Text</button>
+        <button type="button" class="qr-tab" role="tab" id="tab-upi" aria-selected="false" aria-controls="panel-upi" data-type="upi" tabindex="-1">UPI Payment</button>
+        <button type="button" class="qr-tab" role="tab" id="tab-phone" aria-selected="false" aria-controls="panel-phone" data-type="phone" tabindex="-1">Phone</button>
+        <button type="button" class="qr-tab" role="tab" id="tab-wifi" aria-selected="false" aria-controls="panel-wifi" data-type="wifi" tabindex="-1">Wi-Fi</button>
+      </div>
+
+      <form id="qrForm" novalidate>
+        <div class="qr-panel" id="panel-link" role="tabpanel" aria-labelledby="tab-link" data-panel="link">
+          <label for="qrText">Link or text <span class="qr-required">*</span></label>
+          <textarea id="qrText" rows="3" maxlength="1000" placeholder="https://example.com or any text you want in the QR"></textarea>
+          <p class="qr-hint">Up to 1,000 characters. Works with links, plain text, UPI IDs, coupon codes and more.</p>
+        </div>
+
+        <div class="qr-panel" id="panel-upi" role="tabpanel" aria-labelledby="tab-upi" data-panel="upi" hidden>
+          <div class="qr-row">
+            <div>
+              <label for="upiId">UPI ID <span class="qr-required">*</span></label>
+              <input id="upiId" type="text" inputmode="email" autocomplete="off" placeholder="name@bank" maxlength="80">
+            </div>
+            <div>
+              <label for="upiName">Payee name <span class="qr-required">*</span></label>
+              <input id="upiName" type="text" autocomplete="off" placeholder="Shop or person name" maxlength="80">
+            </div>
+          </div>
+          <div class="qr-row">
+            <div>
+              <label for="upiAmount">Amount (INR, optional)</label>
+              <input id="upiAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 499" maxlength="10">
+            </div>
+            <div>
+              <label for="upiNote">Note (optional)</label>
+              <input id="upiNote" type="text" autocomplete="off" placeholder="Order 123" maxlength="45">
+            </div>
+          </div>
+          <p class="qr-hint">Generates a <code>upi://pay</code> link that opens GPay, PhonePe, Paytm or a bank UPI app. Always test one small payment before printing.</p>
+        </div>
+
+        <div class="qr-panel" id="panel-phone" role="tabpanel" aria-labelledby="tab-phone" data-panel="phone" hidden>
+          <label for="phoneNumber">Phone number <span class="qr-required">*</span></label>
+          <input id="phoneNumber" type="tel" inputmode="tel" autocomplete="off" placeholder="+91 98765 43210" maxlength="20">
+          <p class="qr-hint">Scanning opens the dialer with this number. Include the country code for international use.</p>
+        </div>
+
+        <div class="qr-panel" id="panel-wifi" role="tabpanel" aria-labelledby="tab-wifi" data-panel="wifi" hidden>
+          <div class="qr-row">
+            <div>
+              <label for="wifiSsid">Network name (SSID) <span class="qr-required">*</span></label>
+              <input id="wifiSsid" type="text" autocomplete="off" placeholder="MyHomeWiFi" maxlength="64">
+            </div>
+            <div>
+              <label for="wifiSecurity">Security</label>
+              <select id="wifiSecurity">
+                <option value="WPA">WPA / WPA2 / WPA3</option>
+                <option value="WEP">WEP (older routers)</option>
+                <option value="nopass">Open (no password)</option>
+              </select>
+            </div>
+          </div>
+          <div id="wifiPassRow">
+            <label for="wifiPassword">Password</label>
+            <input id="wifiPassword" type="text" autocomplete="off" placeholder="Wi-Fi password" maxlength="64">
+          </div>
+          <label class="qr-check"><input type="checkbox" id="wifiHidden"> Hidden network</label>
+          <p class="qr-hint">The password is encoded in the QR code so guests can join. Only share it with people you trust.</p>
+        </div>
+
+        <p class="qr-error" id="qrError" role="alert" hidden></p>
+        <div class="qr-actions">
+          <button type="submit" class="qr-btn qr-btn-primary" id="generateBtn">Generate QR code</button>
+          <button type="button" class="qr-btn" id="resetBtn">Clear</button>
+        </div>
+      </form>
+      <p class="qr-note">Your text never leaves this page. The QR code is drawn by JavaScript on your own device.</p>
+    </section>
+
+    <section class="qr-card qr-result" aria-label="QR preview" aria-live="polite">
+      <div class="qr-placeholder" id="qrPlaceholder">
+        <svg width="52" height="52" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="19" y="2" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="19" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="6" y="6" width="3" height="3" fill="currentColor"/><rect x="23" y="6" width="3" height="3" fill="currentColor"/><rect x="6" y="23" width="3" height="3" fill="currentColor"/><path d="M19 19h5v5h-5zM27 19h3M27 23h3M19 27h3M25 27h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Your QR code will appear here.</span>
+      </div>
+      <canvas id="qrCanvas" width="256" height="256" hidden aria-label="Generated QR code"></canvas>
+      <p class="qr-summary" id="qrSummary" hidden></p>
+      <button type="button" class="qr-btn qr-btn-primary qr-btn-block" id="downloadBtn" disabled>Download PNG</button>
+      <p class="qr-note" id="downloadNote">High-resolution PNG (about 1000 px) with a quiet zone — ready for print or WhatsApp.</p>
+    </section>
+  </div>
+
+  <section class="qr-tips">
+    <h2>Quick tips</h2>
+    <ul>
+      <li><strong>Print:</strong> keep the white border (quiet zone) around the code and don't place it on a busy background.</li>
+      <li><strong>Test first:</strong> scan with two different phones before printing a large batch.</li>
+      <li><strong>UPI safety:</strong> paying never asks for your UPI PIN inside a QR, and never share OTPs with anyone.</li>
+      <li><strong>Static codes:</strong> the QR holds the information directly. If a link changes, make and print a new QR.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="qr-footer">
+  <div class="qr-container">QR Studio — a static template you can rebrand and self-host. No accounts, no tracking, no external requests.</div>
+</footer>
+
+<script src="vendor/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

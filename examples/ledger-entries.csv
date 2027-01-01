@@ -1,0 +1,6 @@
+date,type,direction,amount,currency,note,external_id
+2026-12-01,sale,in,129.99,USD,Shopify order 1001,shopify-1001
+2026-12-01,product_cost,out,42.50,USD,Supplier cost order 1001,shopify-1001-cost
+2026-12-01,platform_fee,out,3.20,USD,Payment processing,shopify-1001-fee
+2026-12-02,ads,out,25.00,USD,Test campaign,ads-20261202
+2026-12-03,freelance,in,15000.00,INR,Website project invoice,inv-2026-03

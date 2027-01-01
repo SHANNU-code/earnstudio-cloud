@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shanmukha Anand - Website Development - automated FAQ assistant</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0;display:flex;justify-content:center;min-height:100vh}
+  .wrap{width:min(520px,100%);padding:18px;display:flex;flex-direction:column}
+  h1{font-size:18px;margin:0 0 2px}
+  .sub{font-size:12.5px;color:#94a3b8;margin-bottom:12px}
+  #log{flex:1;min-height:320px;max-height:60vh;overflow-y:auto;background:#111c33;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .msg{max-width:85%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.45;white-space:pre-wrap}
+  .bot{background:#1e293b;align-self:flex-start}
+  .you{background:#0f766e;align-self:flex-end}
+  form{display:flex;gap:8px;margin-top:10px}
+  input{flex:1;padding:11px 12px;border-radius:10px;border:1px solid #334155;background:#111c33;color:#e2e8f0;font-size:14px}
+  button{padding:11px 16px;border:0;border-radius:10px;background:#14b8a6;color:#042f2e;font-weight:700;cursor:pointer}
+  .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .quick button{background:#1e293b;color:#cbd5e1;font-weight:500;font-size:12.5px;padding:6px 10px}
+  .note{font-size:11.5px;color:#64748b;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Shanmukha Anand - Website Development</h1>
+  <div class="sub">Automated FAQ assistant — answers from a fixed list of real questions.</div>
+  <div id="log" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form id="f"><input id="q" autocomplete="off" placeholder="Type a question..." maxlength="300"><button type="submit">Send</button></form>
+  <div class="note">This is an automated assistant, not a human. For anything else, contact the business directly. Never share OTPs, passwords or card details.</div>
+</div>
+<script>
+const FAQS = [{"q": "What do you build?", "a": "I build clean, responsive websites for small businesses: a 1-page starter site, a 3-page business site, or a 5-page premium site."}, {"q": "How much does a website cost?", "a": "Starter 1-Page Website: $80 (4 days, 1 page, 1 revision). Business 3-Page Website: $160 (7 days, 3 pages, 2 revisions). Premium 5-Page Website: $280 (10 days, 5 pages, 3 revisions)."}, {"q": "How long does it take?", "a": "Starter takes 4 days, Business 7 days and Premium 10 days after you share your content."}, {"q": "What is included?", "a": "Responsive design, contact form, basic SEO setup, social icons and a mobile-friendly layout. Standard and Premium include hosting setup."}, {"q": "Can you fix or speed up my existing website?", "a": "Yes - speed optimisation and small fixes can be discussed after I see the site. Send details through the contact form."}, {"q": "How do I contact you?", "a": "Use the contact form on the portfolio website or message me on Fiverr. I will reply with the next steps."}, {"q": "Do you offer e-commerce or online payments?", "a": "Not in the current packages. The listed packages are business and portfolio websites."}];
+const FALLBACK = "I'm an automated FAQ assistant and I don't have a real answer for that. Please contact the business directly for help.";
+const log = document.getElementById('log');
+function add(text, who){ const d=document.createElement('div'); d.className='msg '+who; d.textContent=text; log.appendChild(d); log.scrollTop=log.scrollHeight; }
+function score(q, item){
+  const words = q.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w => w.length > 2);
+  if (!words.length) return 0;
+  const text = (item.q + ' ' + item.a).toLowerCase();
+  return words.reduce((s,w) => s + (text.includes(w) ? 1 : 0), 0);
+}
+function answer(q){
+  let best = null, bestScore = 0;
+  for (const item of FAQS){ const s = score(q, item); if (s > bestScore){ bestScore = s; best = item; } }
+  return bestScore >= 1 ? best.a : FALLBACK;
+}
+function ask(q){
+  q = (q||'').trim(); if (!q) return;
+  add(q, 'you');
+  setTimeout(() => { add(answer(q), 'bot'); }, 220);
+}
+document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); const inp=document.getElementById('q'); ask(inp.value); inp.value=''; inp.focus(); });
+FAQS.slice(0, 4).forEach(item => { const b=document.createElement('button'); b.type='button'; b.textContent=item.q; b.onclick=() => ask(item.q); document.getElementById('quick').appendChild(b); });
+add("Hi! I'm the Shanmukha Anand - Website Development automated FAQ assistant. Ask one of the common questions below, or type your own.", 'bot');
+</script>
+</body>
+</html>

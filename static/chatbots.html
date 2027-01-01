@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Chatbots - EarnStudio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Ctext x='50' y='72' font-size='60' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/chatbots.css">
+</head>
+<body>
+  <header class="cb-top">
+    <div class="cb-brand">
+      <span class="cb-logo">C</span>
+      <div>
+        <div class="cb-title">Chatbots &mdash; inside EarnStudio</div>
+        <div class="cb-sub">Automated FAQ assistants &middot; scripted answers only, no fake AI, no network calls</div>
+      </div>
+    </div>
+    <nav class="cb-actions" aria-label="Chatbots navigation">
+      <a class="cb-btn" href="/">&larr; EarnStudio</a>
+      <a class="cb-btn" href="/agents">Agents Hub</a>
+      <a class="cb-btn" href="/books">Book Studio</a>
+      <button class="cb-btn cb-btn-primary" id="cb-refresh" type="button">Refresh</button>
+    </nav>
+  </header>
+
+  <main class="cb-main">
+    <section id="cb-hero" class="cb-hero" aria-live="polite">
+      <h1>Chatbots &mdash; inside EarnStudio</h1>
+      <p class="cb-lead">Loading the generated chatbots&hellip;</p>
+    </section>
+
+    <section class="cb-section" aria-labelledby="cb-list-head">
+      <div class="cb-sec-head">
+        <div>
+          <h2 id="cb-list-head">Deployed chatbots</h2>
+          <p class="cb-muted">Read fresh from <code>Anand\agents\output\chatbots\*\config.json</code> each time this page loads. Each one is a scripted FAQ assistant &mdash; it answers only from its own fixed list of real questions and says so when it has no answer.</p>
+        </div>
+        <span class="cb-count-pill" id="cb-count" hidden></span>
+      </div>
+      <div id="cb-list" class="cb-grid"></div>
+    </section>
+
+    <section class="cb-section" aria-labelledby="cb-how-head">
+      <div class="cb-sec-head">
+        <div>
+          <h2 id="cb-how-head">Create &amp; deploy a chatbot</h2>
+          <p class="cb-muted">Running this command on this PC builds a chatbot folder with <code>index.html</code> and <code>config.json</code>. It appears in the list above automatically &mdash; no upload, account or payment is involved.</p>
+        </div>
+      </div>
+      <div class="cb-how">
+        <ol class="cb-steps">
+          <li>
+            <strong>Run the generator</strong> from the <code>Anand\agents</code> folder (one <code>--faq "Question|Answer"</code> per real question):
+            <pre class="cb-code">python hub.py chatbot --name "Your Business Name" --slug "your-business-name" --faq "What do you offer?|A short, honest answer." --faq "How can I contact you?|Use the contact form on my website."</pre>
+          </li>
+          <li><strong>Refresh this page.</strong> The new chatbot shows up above with its FAQ count.</li>
+          <li><strong>Open it</strong> &mdash; <code>/chatbot?slug=your-business-name</code> serves the shared chat runtime from its <code>config.json</code>. The standalone copy stays in <code>Anand\agents\output\chatbots\your-business-name\index.html</code>.</li>
+        </ol>
+        <p class="cb-honest">
+          Honest note: these are automated FAQ assistants, not humans and not AI models. They only repeat the answers you wrote, never collect details, never ask for passwords or OTPs, and never log in, pay, upload or post anything.
+        </p>
+      </div>
+    </section>
+
+    <p class="cb-footnote">
+      Chatbots are generated locally by <code>Anand\agents\hub.py</code>. The server only reads each chatbot&rsquo;s <code>config.json</code>; it never serves arbitrary files from that folder.
+    </p>
+  </main>
+
+  <script src="/chatbots.js"></script>
+</body>
+</html>

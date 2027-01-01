@@ -1,0 +1,53 @@
+{
+  "name": "Your Name",
+  "email": "you@example.com",
+  "phone": "+00 0000000000",
+  "location": "City, Country",
+  "linkedin": "https://www.linkedin.com/in/your-profile/",
+  "nationality": "Indian",
+  "work_authorization": "Requires employer visa sponsorship",
+  "languages": [
+    {"language": "English", "level": "B2"},
+    {"language": "Telugu", "level": "Native"}
+  ],
+  "education": [
+    {
+      "degree": "B.Sc. (Hons.) Computer Science",
+      "institution": "Your University",
+      "dates": "2023-2026",
+      "status": "Verify this before applying"
+    }
+  ],
+  "experience": [
+    {
+      "title": "IT Support Technician",
+      "company": "Example Computers",
+      "dates": "2024-present",
+      "bullets": [
+        "Verified fact only",
+        "No invented numbers or certificates"
+      ]
+    }
+  ],
+  "skills": ["Python", "SQL", "Excel", "Power BI", "IT support", "Hardware diagnostics", "Windows", "Data cleaning"],
+  "certificates": [],
+  "preferences": {
+    "target_roles": ["IT support", "service desk", "technical support", "junior data analyst", "business intelligence", "junior planner", "python developer"],
+    "countries": ["FI", "NL", "DE", "SE", "DK", "IE"],
+    "min_match_score": 70,
+    "remote_ok": true,
+    "salary_min_eur_month": 3500
+  },
+  "documents": {
+    "cv": "/absolute/path/to/your-cv.pdf",
+    "cover_letter_template": "",
+    "transcripts": ["/absolute/path/to/transcripts.pdf"],
+    "certificates": []
+  },
+  "relocation": {
+    "target_month": "2027-03",
+    "target_country": "FI",
+    "passport_valid_until": "",
+    "needs_visa_sponsorship": true
+  }
+}

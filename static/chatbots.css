@@ -1,0 +1,73 @@
+* { box-sizing: border-box; }
+:root {
+  --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --text: #334155; --muted: #64748b;
+  --line: #e2e8f0; --brand: #0f766e; --brand-2: #14b8a6; --brand-soft: #ccfbf1;
+  --radius: 16px; --shadow: 0 8px 24px rgba(15, 23, 42, .07);
+  --amber-bg: #fef3c7; --amber-ink: #92400e; --red-bg: #fee2e2; --red-ink: #991b1b;
+}
+html, body { margin: 0; padding: 0; }
+body { font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.5; }
+code { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: .92em; background: #f1f5f9; border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; color: #0f172a; }
+
+.cb-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 12px 22px; background: #0f172a; color: #e2e8f0; }
+.cb-brand { display: flex; align-items: center; gap: 11px; }
+.cb-logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; }
+.cb-title { font-weight: 700; font-size: 16px; color: #fff; }
+.cb-sub { font-size: 12px; color: #94a3b8; }
+.cb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cb-btn { display: inline-flex; align-items: center; padding: 8px 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; font-family: inherit; }
+.cb-btn:hover { background: #334155; }
+.cb-btn-primary { background: var(--brand-2); border-color: var(--brand-2); color: #042f2e; }
+.cb-btn-primary:hover { background: #2dd4bf; }
+
+.cb-main { max-width: 1120px; margin: 0 auto; padding: 22px 18px 48px; }
+.cb-hero { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; margin-bottom: 22px; }
+.cb-hero h1 { margin: 0 0 4px; font-size: 22px; color: var(--ink); letter-spacing: -.3px; }
+.cb-hero p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+.cb-hero .cb-lead { color: var(--text); font-size: 14px; }
+.cb-hero-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.cb-stat { background: var(--brand-soft); color: #115e59; border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; }
+.cb-hero .cb-btn { margin-top: 12px; background: var(--brand); border-color: var(--brand); color: #fff; }
+.cb-hero .cb-btn:hover { background: #115e59; }
+
+.cb-section { margin-top: 26px; }
+.cb-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.cb-sec-head h2 { margin: 0; font-size: 19px; color: var(--ink); }
+.cb-muted { color: var(--muted); font-size: 13px; margin: 3px 0 0; }
+.cb-count-pill { background: #fff; border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+
+.cb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+.cb-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 17px 18px 15px; display: flex; flex-direction: column; gap: 10px; border: 1px solid rgba(226, 232, 240, .8); }
+.cb-card-top { display: flex; align-items: flex-start; gap: 11px; }
+.cb-ico { width: 38px; height: 38px; flex: none; border-radius: 11px; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; }
+.cb-card h3 { margin: 0; font-size: 16.5px; color: var(--ink); line-height: 1.25; overflow-wrap: anywhere; }
+.cb-slug { display: inline-block; margin-top: 3px; font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 11.5px; color: var(--muted); }
+.cb-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.cb-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.cb-badge-faq { background: var(--brand-soft); color: #115e59; }
+.cb-badge-kind { background: #e2e8f0; color: #334155; }
+.cb-note { margin: 0; font-size: 13px; color: var(--muted); }
+.cb-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 10px; margin-top: auto; }
+.cb-path { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.cb-open { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 10px; background: var(--brand); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.cb-open:hover { background: #115e59; }
+
+.cb-empty { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px dashed #cbd5e1; padding: 20px 22px; }
+.cb-empty h3 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
+.cb-empty p { margin: 6px 0; font-size: 13.5px; color: var(--text); }
+.cb-empty .cb-code { margin: 8px 0 4px; }
+
+.cb-how { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; }
+.cb-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 13.5px; }
+.cb-steps li::marker { font-weight: 700; color: var(--brand); }
+.cb-steps strong { color: var(--ink); }
+.cb-code { display: block; margin: 7px 0 0; padding: 11px 13px; background: #0f172a; color: #e2e8f0; border-radius: 11px; font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 12px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cb-honest { margin: 14px 0 0; padding: 10px 12px; background: #fef3c7; color: #78350f; border: 1px solid #fde68a; border-radius: 11px; font-size: 12.8px; }
+
+.cb-footnote { margin-top: 22px; font-size: 12.5px; color: var(--muted); text-align: center; }
+
+@media (max-width: 640px) {
+  .cb-top { padding: 10px 14px; }
+  .cb-sub { display: none; }
+  .cb-grid { grid-template-columns: 1fr; }
+}
